@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Response Prediction System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Customer Response Prediction System</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" required>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Job</label>
+        <select name="job" required>
+            {% for job in jobs %}
+            <option value="{{ job }}">{{ job }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Marital Status</label>
+        <select name="marital" required>
+            {% for m in marital_status %}
+            <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Education</label>
+        <select name="education" required>
+            {% for edu in education_levels %}
+            <option value="{{ edu }}">{{ edu }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Bank Balance</label>
+        <input type="number" name="balance" required>
+
+        <label>Housing Loan</label>
+        <select name="housing">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Personal Loan</label>
+        <select name="loan">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <button type="submit">Predict Customer Response</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <p><strong>Customer Name:</strong> {{ customer_name }}</p>
+
+        <p><strong>Prediction:</strong> {{ prediction }}</p>
+
+        <p>{{ description }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
